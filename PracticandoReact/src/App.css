@@ -1,0 +1,48 @@
+.app {
+  padding: 16px;
+  text-align: left;
+}
+
+/* Corrige el título encimado del index.css de Vite */
+h1 {
+  line-height: 1.1;
+  font-size: 40px;
+  margin: 16px 0 4px;
+}
+
+section {
+  margin-bottom: 24px;
+}
+
+/* Dos columnas: lista a la izquierda, detalle a la derecha */
+.columnas {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.lista {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.tarjeta {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.tarjeta h3 {
+  margin: 0 0 8px;
+  color: var(--text-h);
+}
+
+@media (max-width: 800px) {
+  .columnas {
+    grid-template-columns: 1fr;
+  }
+}
