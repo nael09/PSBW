@@ -74,3 +74,32 @@ section {
   color: #22c55e;
   margin-top: 8px;
 }
+
+
+
+.filtros {
+  display: grid;
+  gap: 6px;
+  max-width: 420px;
+}
+
+.filtros input,
+.filtros select,
+.filtros button {
+  font: inherit;
+  padding: 6px 8px;
+}
+
+.casilla {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.casilla input {
+  width: auto;
+}
+
+.filtros button {
+  cursor: pointer;
+}
