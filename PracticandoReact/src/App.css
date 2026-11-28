@@ -130,3 +130,23 @@ section {
 .detalle dd {
   margin: 0;
 }
+
+.resumen {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 12px 0 24px;
+}
+
+.resumen ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.resumen strong {
+  color: var(--text-h);
+}

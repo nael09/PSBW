@@ -7,6 +7,7 @@ import FormularioMaterial from "./components/FormularioMaterial.jsx";
 import Filtros from "./components/Filtros.jsx";
 import ListaMateriales from "./components/ListaMateriales.jsx";
 import DetalleMaterial from "./components/DetalleMaterial.jsx";
+import Resumen from "./components/Resumen.jsx";
 
 function App() {
   // ----- ESTADO -----
@@ -71,10 +72,24 @@ function App() {
     (material) => material.id === seleccionadoId
   );
 
+    // Resumen (Ej. 7): valores DERIVADOS, se calculan en cada render.
+  const total = materiales.length;
+  // Pasamos estaDisponible directamente a filter: filter la llama con cada material.
+  const disponibles = materiales.filter(estaDisponible).length;
+  const reservados = total - disponibles;
+  const resultados = materialesFiltrados.length;
+
   // ----- INTERFAZ -----
   return (
     <main className="app">
       <Encabezado />
+      <Resumen
+        total={total}
+        disponibles={disponibles}
+        reservados={reservados}
+        resultados={resultados}
+      />
+      
       <div className="columnas">
         <div>
           <FormularioMaterial materiales={materiales} onAgregar={agregarMaterial} />
