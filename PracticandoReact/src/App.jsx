@@ -39,6 +39,22 @@ function App() {
     setSeleccionadoId(null);
   };
 
+    // Reserva o libera un material SIN modificar el estado directamente.
+  const cambiarDisponibilidad = (id) => {
+    setMateriales((prev) =>
+      // map crea un ARREGLO NUEVO del mismo tamaño.
+      prev.map((material) =>
+        material.id === id
+          ? // Al que coincide: OBJETO NUEVO con spread.
+            // ...material copia id, nombre, descripción, etc.
+            // y después sobrescribimos solo "reservado" con su valor contrario.
+            { ...material, reservado: !material.reservado }
+          : // A los demás los devolvemos sin cambios.
+            material
+      )
+    );
+  };
+
   // ----- VALORES DERIVADOS (se calculan en cada render) -----
   const textoBuscado = normalizarTexto(busqueda);
 
@@ -71,7 +87,7 @@ function App() {
             setSoloDisponibles={setSoloDisponibles}
             onLimpiar={limpiarFiltros}
           />
-          <ListaMateriales materiales={materialesFiltrados} onVerDetalle={verDetalle} />
+          <ListaMateriales materiales={materialesFiltrados} onVerDetalle={verDetalle} onCambiarDisponibilidad={cambiarDisponibilidad} />
         </div>
         <DetalleMaterial
           seleccionadoId={seleccionadoId}
