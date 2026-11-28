@@ -150,3 +150,10 @@ section {
 .resumen strong {
   color: var(--text-h);
 }
+
+.restablecer {
+  font: inherit;
+  padding: 6px 12px;
+  margin-bottom: 24px;
+  cursor: pointer;
+}
