@@ -46,3 +46,31 @@ section {
     grid-template-columns: 1fr;
   }
 }
+
+.formulario {
+  display: grid;
+  gap: 6px;
+  max-width: 420px;
+}
+
+.formulario input,
+.formulario select,
+.formulario button {
+  font: inherit;
+  padding: 6px 8px;
+}
+
+.formulario button {
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.error {
+  color: #ef4444;
+  margin-top: 8px;
+}
+
+.exito {
+  color: #22c55e;
+  margin-top: 8px;
+}
