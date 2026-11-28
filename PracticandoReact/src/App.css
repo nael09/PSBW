@@ -103,3 +103,30 @@ section {
 .filtros button {
   cursor: pointer;
 }
+
+.tarjeta button,
+.detalle button {
+  font: inherit;
+  padding: 4px 10px;
+  margin-top: 8px;
+  margin-right: 6px;
+  cursor: pointer;
+}
+
+.detalle {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  position: sticky; /* el detalle se queda visible al hacer scroll */
+  top: 16px;
+}
+
+.detalle dt {
+  font-weight: bold;
+  color: var(--text-h);
+  margin-top: 6px;
+}
+
+.detalle dd {
+  margin: 0;
+}

@@ -1,19 +1,21 @@
 import { estaDisponible } from "../utils/materiales.js";
 
-// Desestructuración de props: en lugar de recibir (props) y escribir
-// props.material, extraemos "material" directamente en los parámetros.
-function TarjetaMaterial({ material }) {
-  // Desestructuramos el objeto para usar sus propiedades más cómodamente.
-  // Solo LEEMOS los datos: nunca hacemos material.algo = ...
-  const { nombre, categoria, ubicacion } = material;
+// Nueva prop: onVerDetalle, función de App que guarda el id seleccionado.
+function TarjetaMaterial({ material, onVerDetalle }) {
+  const { id, nombre, categoria, ubicacion } = material;
 
   return (
     <li className="tarjeta">
       <h3>{nombre}</h3>
       <p>Categoría: {categoria}</p>
       <p>Ubicación: {ubicacion}</p>
-      {/* Usamos la función flecha de retorno implícito del Ej. 1 */}
       <p>{estaDisponible(material) ? "✅ Disponible" : "⛔ Reservado"}</p>
+
+      {/* Usamos una función flecha para no ejecutar onVerDetalle al renderizar:
+          solo se ejecuta cuando se hace clic, y le manda el id de ESTA tarjeta. */}
+      <button type="button" onClick={() => onVerDetalle(id)}>
+        Ver detalle
+      </button>
     </li>
   );
 }
