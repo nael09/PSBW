@@ -1,6 +1,6 @@
 // Ejercicio 2 · Estadísticas con filtros
 // POST /api/estadisticas  ->  { mediciones: [...], minimo?: n, maximo?: n }
-// Ejecutar desde la raíz: node ejercicio02/servidor.js   (puerto 3002)
+// Ejecutar desde la raíz: node ejercicio02/servidor.js (puerto 3002)
 
 const express = require("express");
 
